@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    container_name: remarks-backend
+    ports:
+      - "5000:5000"
+    restart: always # Ensures it restarts on failure or VPS reboot
+    env_file:
+      - .env # Pulls environment variables from the .env file in the same directory
+    environment: # Can manually set here instead of .env if needed
+      - NODE_ENV=production
